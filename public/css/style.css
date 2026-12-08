@@ -583,18 +583,32 @@ button {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   min-width: 0;
   flex-shrink: 0;
+  text-decoration: none;
 }
 
 .brand__logo {
-  width: 42px;
-  height: 42px;
-  border-radius: 8px;
+  display: block;
+  width: auto;
+  max-width: 100%;
   object-fit: contain;
   flex-shrink: 0;
-  box-shadow: 0 2px 0 rgba(31, 28, 23, 0.25);
+  transform: none;
+}
+
+.brand__logo--full {
+  height: 48px;
+  width: auto;
+  aspect-ratio: 590 / 142;
+}
+
+.brand__logo--mark {
+  display: none;
+  height: 40px;
+  width: auto;
+  aspect-ratio: 432 / 512;
 }
 
 .brand__name {
@@ -603,9 +617,86 @@ button {
   font-size: 1.02rem;
   color: var(--charcoal);
   white-space: nowrap;
-  max-width: 340px;
+  max-width: 260px;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.brand__name--fallback {
+  display: none;
+}
+
+.brand__name-ur {
+  display: none;
+  font-family: 'Noto Naskh Arabic', 'Inter', system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  padding-inline-start: 10px;
+  border-inline-start: 1.5px solid var(--mortar);
+}
+
+/* Never flip the brand logo in Urdu / RTL mode */
+html[dir="rtl"] .brand__logo,
+html[lang="ur"] .brand__logo {
+  transform: none !important;
+  direction: ltr;
+}
+
+/* Keep logo readable on dark or brick-red bands */
+.brand--light .brand__name,
+.brand--light .brand__name-ur {
+  color: var(--cream);
+  border-inline-start-color: rgba(243, 235, 221, 0.35);
+}
+
+/* Footer brand placement (light warm mortar footer) */
+.brand--footer {
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
+.brand--footer .brand__logo--full {
+  height: 48px;
+}
+
+/* Error fallback: if horizontal logo fails to load, show emblem + business name text */
+.brand.is-logo-error .brand__logo--full {
+  display: none;
+}
+.brand.is-logo-error .brand__logo--mark {
+  display: block;
+}
+.brand.is-logo-error .brand__name--fallback {
+  display: inline-block;
+}
+.brand.is-mark-error .brand__logo--mark {
+  display: none;
+}
+
+/* Urdu subtitle shown only where horizontal space allows */
+html[lang="ur"] .brand--footer .brand__name-ur {
+  display: inline-block;
+  padding-inline-start: 0;
+  border-inline-start: 0;
+  flex-basis: 100%;
+  font-size: 0.88rem;
+  color: var(--brick-dark);
+}
+
+@media (min-width: 1280px) {
+  html[lang="ur"] .site-header .brand:not(.is-logo-error) .brand__name-ur {
+    display: inline-block;
+  }
+}
+
+@media (min-width: 520px) and (max-width: 1040px) {
+  html[lang="ur"] .site-header .brand:not(.is-logo-error) .brand__name-ur {
+    display: inline-block;
+  }
 }
 
 .header-right {
@@ -2905,13 +2996,40 @@ html[dir="rtl"] .wa-float {
   }
 }
 
+@media (max-width: 767px) {
+  .site-header__inner {
+    min-height: 64px;
+    gap: 10px;
+  }
+  .site-header .brand__logo--full {
+    height: 40px;
+  }
+  .brand--footer .brand__logo--full {
+    height: 42px;
+  }
+}
+
+@media (max-width: 359px) {
+  .site-header .brand__logo--full {
+    display: none;
+  }
+  .site-header .brand__logo--mark {
+    display: block;
+    height: 40px;
+  }
+  .site-header .brand:not(.is-logo-error) .brand__name--fallback,
+  .site-header .brand .brand__name-ur {
+    display: none;
+  }
+}
+
 @media (max-width: 600px) {
   .topbar {
     display: none;
   }
   .brand__name {
-    max-width: 165px;
-    font-size: 0.95rem;
+    max-width: 150px;
+    font-size: 0.92rem;
   }
   .size-grid,
   .steps-row,

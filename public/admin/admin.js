@@ -1,4 +1,22 @@
 (function () {
+  function initAdminLogoFallbacks() {
+    document.querySelectorAll('[data-admin-logo]').forEach((img) => {
+      const wrap = img.closest('.admin-brand');
+      if (!wrap) return;
+      img.addEventListener('error', () => wrap.classList.add('is-logo-error'));
+      img.addEventListener('load', () => wrap.classList.remove('is-logo-error'));
+      if (img.complete && img.naturalWidth === 0) {
+        wrap.classList.add('is-logo-error');
+      }
+    });
+    document.querySelectorAll('[data-admin-mark]').forEach((mark) => {
+      const wrap = mark.closest('.admin-brand');
+      if (!wrap) return;
+      mark.addEventListener('error', () => wrap.classList.add('is-mark-error'));
+    });
+  }
+  initAdminLogoFallbacks();
+
   function showToast(message, isError = false) {
     const toast = document.getElementById('admin-toast');
     if (!toast) return;

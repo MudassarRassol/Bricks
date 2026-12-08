@@ -145,7 +145,7 @@ const settingsSchema = new mongoose.Schema({
   logoUrl: {
     type: String,
     trim: true,
-    default: '/assets/logo.svg',
+    default: '/assets/aistudio/logo_4486b9d7.png',
   },
   facebook: {
     type: String,

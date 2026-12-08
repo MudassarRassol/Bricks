@@ -74,7 +74,7 @@ async function ensureSettings() {
       brickHeight: 3,
       trolleySize: 12000,
       deliveryNote: '',
-      logoUrl: '/assets/logo.svg',
+      logoUrl: '/assets/aistudio/logo_4486b9d7.png',
       serviceCities: Settings.DEFAULT_SERVICE_CITIES.map((c) => ({ ...c })),
       animationsEnabled: true,
     });
@@ -86,6 +86,9 @@ async function ensureSettings() {
     }
     if (!singleton.businessName_ur || !singleton.businessName_ur.trim()) {
       patch.businessName_ur = Settings.DEFAULT_BUSINESS_NAME_UR;
+    }
+    if (!singleton.logoUrl || singleton.logoUrl === '/assets/logo.svg') {
+      patch.logoUrl = '/assets/aistudio/logo_4486b9d7.png';
     }
     if (!Array.isArray(singleton.serviceCities) || singleton.serviceCities.length === 0) {
       patch.serviceCities = Settings.DEFAULT_SERVICE_CITIES.map((c) => ({ ...c }));

@@ -592,7 +592,7 @@ router.put('/settings', requireAdmin, async (req, res, next) => {
       brickHeight,
       trolleySize: Math.round(trolleySize),
       deliveryNote: sanitizeString(b.deliveryNote || '', 500),
-      logoUrl: sanitizeString(b.logoUrl || '/assets/logo.svg', 400) || '/assets/logo.svg',
+      logoUrl: sanitizeString(b.logoUrl || '/assets/aistudio/logo_4486b9d7.png', 400) || '/assets/aistudio/logo_4486b9d7.png',
       facebook: sanitizeString(b.facebook || '', 300),
       instagram: sanitizeString(b.instagram || '', 300),
       youtube: sanitizeString(b.youtube || '', 300),

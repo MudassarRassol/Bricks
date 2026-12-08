@@ -8,7 +8,16 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Contact &amp; Directions" />
   <meta property="og:description" content="Get in touch with our Lahore brick kiln on phone or WhatsApp." />
+  <meta name="theme-color" content="#A83A38" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <meta property="og:image" content="/assets/aistudio/og-image_5d71a762.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="MaaShaaAllah Bricks Company — Machine-made red bricks in Lahore, Punjab" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="/assets/aistudio/og-image_5d71a762.png" />
   <link rel="canonical" href="/contact" />
   <script src="/js/lang-init.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,12 +28,15 @@
 </head>
 <body>
   <div id="brick-preloader" class="preloader" role="status">
+    <div class="preloader__emblem-wrap" aria-hidden="true">
+      <img class="preloader__emblem" src="/assets/aistudio/logo-mark-512_c015f8d3.png" alt="" width="76" height="90" decoding="async" />
+      <span class="preloader__flame-cover"></span>
+      <span class="preloader__flame-glow"></span>
+    </div>
     <div class="preloader__wall" aria-hidden="true">
       <div class="preloader__row"><span class="preloader__b"></span><span class="preloader__b"></span><span class="preloader__b"></span><span class="preloader__b"></span></div>
-      <div class="preloader__row"><span class="preloader__b"></span><span class="preloader__b"></span><span class="preloader__b"></span></div>
-      <div class="preloader__row"><span class="preloader__b"></span><span class="preloader__b"></span><span class="preloader__b"></span><span class="preloader__b"></span></div>
     </div>
-    <div class="preloader__name"></div>
+    <div class="preloader__name">MaaShaaAllah Bricks Company</div>
     <div class="preloader__bar" aria-hidden="true"><div class="preloader__bar-fill"></div></div>
     <span class="sr-only">Loading</span>
   </div>
@@ -43,8 +55,10 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="/">
-        <img class="brand__logo" src="/assets/logo.svg" alt="Kiln logo" width="42" height="42" data-logo-img />
-        <span class="brand__name" data-business-name></span>
+        <img class="brand__logo brand__logo--full" src="/assets/aistudio/logo_4486b9d7.png" alt="MaaShaaAllah Bricks Company" width="590" height="142" decoding="async" data-logo-img />
+        <img class="brand__logo brand__logo--mark" src="/assets/aistudio/logo-mark-512_c015f8d3.png" alt="MaaShaaAllah Bricks Company" width="432" height="512" decoding="async" data-logo-mark />
+        <span class="brand__name brand__name--fallback" data-business-name>MaaShaaAllah Bricks Company</span>
+        <span class="brand__name-ur" data-business-name-ur>ماشاءاللہ برکس کمپنی</span>
       </a>
       <div class="header-right">
         <nav class="nav-pill-bar" aria-label="Primary navigation">
@@ -220,9 +234,11 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a class="brand" href="/" style="margin-bottom:14px;">
-            <img class="brand__logo" src="/assets/logo.svg" alt="Kiln logo" width="42" height="42" data-logo-img />
-            <span class="brand__name" data-business-name></span>
+          <a class="brand brand--footer" href="/">
+            <img class="brand__logo brand__logo--full" src="/assets/aistudio/logo_4486b9d7.png" alt="MaaShaaAllah Bricks Company" width="590" height="142" loading="lazy" decoding="async" data-logo-img />
+            <img class="brand__logo brand__logo--mark" src="/assets/aistudio/logo-mark-512_c015f8d3.png" alt="MaaShaaAllah Bricks Company" width="432" height="512" loading="lazy" decoding="async" data-logo-mark />
+            <span class="brand__name brand__name--fallback" data-business-name>MaaShaaAllah Bricks Company</span>
+            <span class="brand__name-ur" data-business-name-ur>ماشاءاللہ برکس کمپنی</span>
           </a>
           <p class="lead-muted" data-tagline style="font-size:0.94rem;">Machine-made red bricks from Lahore, Punjab.</p>
           <div class="social-row" id="footer-socials"></div>
@@ -253,7 +269,7 @@
         <div class="cities-chips" data-cities-list data-cities-compact="true"></div>
       </div>
       <div class="footer-bottom">
-        <span>© <span id="footer-year">2026</span> <span data-business-name></span>. All rights reserved.</span>
+        <span>© <span id="footer-year">2026</span> <span data-business-name>MaaShaaAllah Bricks Company</span>. All rights reserved.</span>
         <span>Lahore, Punjab, Pakistan</span>
       </div>
     </div>

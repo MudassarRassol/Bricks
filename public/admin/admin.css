@@ -53,22 +53,130 @@ button, input, select, textarea {
   box-shadow: 0 8px 24px rgba(31, 28, 23, 0.08);
 }
 
+.admin-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.admin-brand__logo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 44px;
+  aspect-ratio: 590 / 142;
+  object-fit: contain;
+}
+
+.admin-brand__mark {
+  display: none;
+  width: auto;
+  height: 38px;
+  aspect-ratio: 432 / 512;
+  object-fit: contain;
+}
+
+.admin-brand__fallback {
+  display: none;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.admin-brand.is-logo-error .admin-brand__logo {
+  display: none;
+}
+.admin-brand.is-logo-error .admin-brand__mark {
+  display: block;
+}
+.admin-brand.is-logo-error .admin-brand__fallback {
+  display: inline-block;
+}
+.admin-brand.is-mark-error .admin-brand__mark {
+  display: none;
+}
+
+.admin-brand--login {
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  width: 100%;
+}
+
+.admin-brand--login .admin-brand__logo {
+  height: 46px;
+}
+
+.login-heading {
+  margin-bottom: 20px;
+}
+
+.login-heading h1 {
+  font-size: 1.25rem;
+  margin: 0 0 4px;
+}
+
+.login-heading p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+}
+
 /* Dashboard shell */
 .admin-header {
   background: var(--charcoal);
   color: var(--white);
-  padding: 14px 20px;
+  padding: 12px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
+  border-bottom: 3px solid var(--brick);
 }
 
 .admin-header__left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.admin-brand--header .admin-brand__logo {
+  height: 38px;
+}
+
+.admin-brand--header .admin-brand__fallback {
+  color: #F3EBDD;
+}
+
+.admin-header__meta {
+  display: flex;
+  flex-direction: column;
+  padding-left: 14px;
+  border-left: 1px solid rgba(243, 235, 221, 0.22);
+}
+
+.admin-header__badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #F6DA93;
+}
+
+@media (max-width: 520px) {
+  .admin-brand--header .admin-brand__logo {
+    height: 34px;
+  }
+  .admin-header__meta {
+    padding-left: 0;
+    border-left: 0;
+  }
 }
 
 .admin-header__right {

@@ -58,7 +58,7 @@ router.get('/settings', async (req, res, next) => {
       brickHeight: Number(s.brickHeight) || 3,
       trolleySize: Number(s.trolleySize) || 12000,
       deliveryNote: s.deliveryNote || '',
-      logoUrl: s.logoUrl || '/assets/logo.svg',
+      logoUrl: (!s.logoUrl || s.logoUrl === '/assets/logo.svg') ? '/assets/aistudio/logo_4486b9d7.png' : s.logoUrl,
       facebook: s.facebook || '',
       instagram: s.instagram || '',
       youtube: s.youtube || '',

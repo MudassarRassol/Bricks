@@ -24,7 +24,11 @@
       try {
         var isUr = root.lang === 'ur';
         var cached = localStorage.getItem(isUr ? 'brick_kiln_name_ur' : 'brick_kiln_name') || '';
-        if (cached) nameEl.textContent = cached;
+        if (cached) {
+          nameEl.textContent = cached;
+        } else if (isUr) {
+          nameEl.textContent = 'ماشاءاللہ برکس کمپنی';
+        }
       } catch (e) { /* ignore */ }
     }
 
@@ -35,10 +39,10 @@
       try { sessionStorage.setItem('brick_kiln_preloader_seen', '1'); } catch (e) { /* ignore */ }
       el.setAttribute('aria-hidden', 'true');
       el.classList.add('is-done');
-      setTimeout(function () { if (el.parentNode) el.remove(); }, 320);
+      setTimeout(function () { if (el.parentNode) el.remove(); }, 300);
     }
 
-    var minShow = reduced ? 180 : 650;
+    var minShow = reduced ? 160 : 950;
     var start = Date.now();
     function scheduleDismiss() {
       var wait = Math.max(0, minShow - (Date.now() - start));
@@ -47,7 +51,7 @@
 
     window.addEventListener('brick:ready', scheduleDismiss, { once: true });
     window.addEventListener('load', scheduleDismiss, { once: true });
-    setTimeout(dismiss, 1800); // Hard max 1.8s on first visit
+    setTimeout(dismiss, 1650); // Hard max < 1.8s on first visit
   }
 
   // 2. Scroll progress bar (single passive scroll listener + rAF)

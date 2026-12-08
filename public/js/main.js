@@ -140,10 +140,15 @@
       window.BrickAnim.applySetting(s.animationsEnabled, s);
     }
 
-    const name = getLocalized(s, 'businessName', 'businessName_ur') || s.businessName || 'MaaShaaAllah Bricks Company';
+    const nameEn = s.businessName || 'MaaShaaAllah Bricks Company';
+    const nameUr = s.businessName_ur || 'ماشاءاللہ برکس کمپنی';
+    const name = getLocalized(s, 'businessName', 'businessName_ur') || nameEn;
 
     document.querySelectorAll('[data-business-name]').forEach((el) => {
       el.textContent = name;
+    });
+    document.querySelectorAll('[data-business-name-ur]').forEach((el) => {
+      el.textContent = nameUr;
     });
 
     const titleEl = document.querySelector('title');
@@ -161,11 +166,36 @@
       }
     }
 
+    const DEFAULT_LOGO_URL = '/assets/aistudio/logo_4486b9d7.png';
+    const DEFAULT_LIGHT_LOGO_URL = '/assets/logo-light.png';
+    const rawLogo = (s.logoUrl || '').trim();
+    const resolvedLogo = (!rawLogo || rawLogo === '/assets/logo.svg') ? DEFAULT_LOGO_URL : rawLogo;
+
     document.querySelectorAll('[data-logo-img]').forEach((img) => {
-      img.src = s.logoUrl || '/assets/logo.svg';
-      img.alt = `${name} logo`;
+      const brand = img.closest('.brand');
+      const isLight = brand && brand.classList.contains('brand--light');
+      const targetSrc = isLight && resolvedLogo === DEFAULT_LOGO_URL ? DEFAULT_LIGHT_LOGO_URL : resolvedLogo;
+
       img.onerror = () => {
-        img.src = '/assets/logo.svg';
+        if (brand) brand.classList.add('is-logo-error');
+      };
+      img.onload = () => {
+        if (brand) brand.classList.remove('is-logo-error');
+      };
+
+      img.alt = nameEn;
+      if (img.getAttribute('src') !== targetSrc) {
+        img.src = targetSrc;
+      } else if (img.complete && img.naturalWidth === 0 && brand) {
+        brand.classList.add('is-logo-error');
+      }
+    });
+
+    document.querySelectorAll('[data-logo-mark]').forEach((mark) => {
+      const brand = mark.closest('.brand');
+      mark.alt = nameEn;
+      mark.onerror = () => {
+        if (brand) brand.classList.add('is-mark-error');
       };
     });
 
