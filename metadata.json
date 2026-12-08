@@ -1,0 +1,8 @@
+{
+  "name": "Lahore Machine-Made Red Bricks",
+  "description": "Direct red brick kiln (bhatta) in Lahore, Punjab — live daily Awwal & Doem rates, trolley calculator, verified size gallery, and WhatsApp ordering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

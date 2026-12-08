@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-title-template="Products — {name}">Products — Machine-Made Red Bricks</title>
+  <meta name="description" content="Explore machine-made Awwal and Doem red bricks with live per-brick and trolley prices and instant WhatsApp ordering." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Products — Machine-Made Red Bricks" />
+  <meta property="og:description" content="Browse machine-made red brick grades with live rates and trolley pricing." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="/products" />
+  <script src="/js/lang-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+</head>
+<body>
+  <div id="brick-preloader" class="preloader" role="status">
+    <div class="preloader__wall" aria-hidden="true">
+      <div class="preloader__row"><span class="preloader__b"></span><span class="preloader__b"></span><span class="preloader__b"></span><span class="preloader__b"></span></div>
+      <div class="preloader__row"><span class="preloader__b"></span><span class="preloader__b"></span><span class="preloader__b"></span></div>
+      <div class="preloader__row"><span class="preloader__b"></span><span class="preloader__b"></span><span class="preloader__b"></span><span class="preloader__b"></span></div>
+    </div>
+    <div class="preloader__name"></div>
+    <div class="preloader__bar" aria-hidden="true"><div class="preloader__bar-fill"></div></div>
+    <span class="sr-only">Loading</span>
+  </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__links">
+        <span data-phone-pair="1" data-variant="topbar"><a class="topbar__link" href="tel:03407083883"><bdi class="ltr-num">0340-7083883</bdi></a></span>
+        <span data-phone-pair="2" data-variant="topbar"><a class="topbar__link" href="tel:+923193556293"><bdi class="ltr-num">+92 319 3556293</bdi></a></span>
+      </div>
+      <a class="topbar__link" href="https://maps.app.goo.gl/rKDQ12jRdFebJdJ16" target="_blank" rel="noopener noreferrer" data-map-link data-i18n="open_maps">Open in Google Maps</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="/">
+        <img class="brand__logo" src="/assets/logo.svg" alt="Kiln logo" width="42" height="42" data-logo-img />
+        <span class="brand__name" data-business-name></span>
+      </a>
+      <div class="header-right">
+        <nav class="nav-pill-bar" aria-label="Primary navigation">
+          <a href="/" data-nav-path="/" data-i18n="nav_home">Home</a>
+          <a href="/products" data-nav-path="/products" data-i18n="nav_products">Products</a>
+          <a href="/rates" data-nav-path="/rates" data-i18n="nav_rates">Today's Rate</a>
+          <a href="/gallery" data-nav-path="/gallery" data-i18n="nav_gallery">Gallery</a>
+          <a href="/about" data-nav-path="/about" data-i18n="nav_about">About</a>
+          <a href="/contact" data-nav-path="/contact" data-i18n="nav_contact">Contact</a>
+        </nav>
+        <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Switch to Urdu">اردو</button>
+        <button type="button" id="hamburger-btn" class="hamburger-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-drawer" class="mobile-drawer">
+      <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
+        <a href="/" data-nav-path="/" data-i18n="nav_home">Home</a>
+        <a href="/products" data-nav-path="/products" data-i18n="nav_products">Products</a>
+        <a href="/rates" data-nav-path="/rates" data-i18n="nav_rates">Today's Rate</a>
+        <a href="/gallery" data-nav-path="/gallery" data-i18n="nav_gallery">Gallery</a>
+        <a href="/about" data-nav-path="/about" data-i18n="nav_about">About</a>
+        <a href="/contact" data-nav-path="/contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+      <div class="mobile-drawer__phones">
+        <div data-phone-pair="1" data-variant="drawer"><a href="tel:03407083883"><bdi class="ltr-num">0340-7083883</bdi></a></div>
+        <div data-phone-pair="2" data-variant="drawer"><a href="tel:+923193556293"><bdi class="ltr-num">+92 319 3556293</bdi></a></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero page-hero--brick">
+      <div class="container">
+        <div class="breadcrumb"><a href="/" data-i18n="nav_home">Home</a> <span>/</span> <span data-i18n="nav_products">Products</span></div>
+        <h1 data-i18n="products_heading">Machine-Made Red Bricks</h1>
+        <p data-i18n="products_sub">Consistent machine moulding and careful kiln grading for every construction need in Lahore.</p>
+      </div>
+    </section>
+
+    <div class="brick-course-divider" aria-hidden="true"></div>
+
+    <section class="section section--brick-wall">
+      <div class="container">
+        <div id="products-filter-wrap" style="display:none;margin-bottom:24px;">
+          <div class="filter-pills">
+            <button type="button" class="filter-btn is-active" data-product-filter="all" data-i18n="filter_all">All</button>
+            <button type="button" class="filter-btn" data-product-filter="awwal">Awwal</button>
+            <button type="button" class="filter-btn" data-product-filter="doem">Doem</button>
+            <button type="button" class="filter-btn" data-product-filter="other">Other</button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="products-page-grid" data-count="2" aria-busy="true">
+          <article class="product-card product-card--skeleton" aria-hidden="true">
+            <div class="product-card__course"></div>
+            <div class="product-card__frame"><div class="product-card__media"><div class="skeleton skeleton-card-media"></div></div></div>
+            <div class="product-card__body">
+              <div class="skeleton skeleton-line skeleton-line--lg skeleton-w-65" style="margin-bottom:10px;"></div>
+              <div class="skeleton-stack" style="margin-bottom:14px;">
+                <div class="skeleton skeleton-line"></div>
+                <div class="skeleton skeleton-line skeleton-w-85"></div>
+              </div>
+              <div class="product-card__pricing">
+                <div class="skeleton" style="height:56px;border-radius:6px;"></div>
+                <div class="skeleton skeleton-line skeleton-w-75" style="margin-top:10px;"></div>
+              </div>
+              <div class="product-card__actions">
+                <div class="skeleton" style="flex:1;height:48px;border-radius:10px;"></div>
+                <div class="skeleton" style="width:48px;height:48px;border-radius:10px;flex-shrink:0;"></div>
+              </div>
+            </div>
+          </article>
+          <article class="product-card product-card--skeleton" aria-hidden="true">
+            <div class="product-card__course"></div>
+            <div class="product-card__frame"><div class="product-card__media"><div class="skeleton skeleton-card-media"></div></div></div>
+            <div class="product-card__body">
+              <div class="skeleton skeleton-line skeleton-line--lg skeleton-w-65" style="margin-bottom:10px;"></div>
+              <div class="skeleton-stack" style="margin-bottom:14px;">
+                <div class="skeleton skeleton-line"></div>
+                <div class="skeleton skeleton-line skeleton-w-85"></div>
+              </div>
+              <div class="product-card__pricing">
+                <div class="skeleton" style="height:56px;border-radius:6px;"></div>
+                <div class="skeleton skeleton-line skeleton-w-75" style="margin-top:10px;"></div>
+              </div>
+              <div class="product-card__actions">
+                <div class="skeleton" style="flex:1;height:48px;border-radius:10px;"></div>
+                <div class="skeleton" style="width:48px;height:48px;border-radius:10px;flex-shrink:0;"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/" style="margin-bottom:14px;">
+            <img class="brand__logo" src="/assets/logo.svg" alt="Kiln logo" width="42" height="42" data-logo-img />
+            <span class="brand__name" data-business-name></span>
+          </a>
+          <p class="lead-muted" data-tagline style="font-size:0.94rem;">Machine-made red bricks from Lahore, Punjab.</p>
+          <div class="social-row" id="footer-socials"></div>
+        </div>
+        <div>
+          <div class="footer-heading" data-i18n="footer_quick_links">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="/"><span class="brick-bullet" aria-hidden="true"></span><span data-i18n="nav_home">Home</span></a></li>
+            <li><a href="/products"><span class="brick-bullet" aria-hidden="true"></span><span data-i18n="nav_products">Products</span></a></li>
+            <li><a href="/rates"><span class="brick-bullet" aria-hidden="true"></span><span data-i18n="nav_rates">Today's Rate</span></a></li>
+            <li><a href="/gallery"><span class="brick-bullet" aria-hidden="true"></span><span data-i18n="nav_gallery">Gallery</span></a></li>
+            <li><a href="/about"><span class="brick-bullet" aria-hidden="true"></span><span data-i18n="nav_about">About</span></a></li>
+            <li><a href="/contact"><span class="brick-bullet" aria-hidden="true"></span><span data-i18n="nav_contact">Contact</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading" data-i18n="footer_contact">Contact &amp; Hours</div>
+          <ul class="footer-links">
+            <li><span data-phone-pair="1" data-variant="footer"><a href="tel:03407083883"><bdi class="ltr-num">0340-7083883</bdi></a></span></li>
+            <li><span data-phone-pair="2" data-variant="footer"><a href="tel:+923193556293"><bdi class="ltr-num">+92 319 3556293</bdi></a></span></li>
+            <li><span data-address>Lahore, Punjab, Pakistan</span></li>
+            <li><a href="https://maps.app.goo.gl/rKDQ12jRdFebJdJ16" target="_blank" rel="noopener noreferrer" data-map-link data-i18n="get_directions">Get Directions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-cities">
+        <div class="footer-cities__label" data-i18n="footer_cities">Delivery Cities</div>
+        <div class="cities-chips" data-cities-list data-cities-compact="true"></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="footer-year">2026</span> <span data-business-name></span>. All rights reserved.</span>
+        <span>Lahore, Punjab, Pakistan</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="wa-float">
+    <div id="wa-float-menu" class="wa-float__menu" role="menu">
+      <a class="wa-float__item" href="https://wa.me/923407083883" target="_blank" rel="noopener noreferrer" data-wa-1 role="menuitem"><span>WhatsApp 1</span><span class="tabular" data-wa-num>0340-7083883</span></a>
+      <a class="wa-float__item" href="https://wa.me/923193556293" target="_blank" rel="noopener noreferrer" data-wa-2 role="menuitem"><span>WhatsApp 2</span><span class="tabular" data-wa-num>+92 319 3556293</span></a>
+    </div>
+    <button type="button" id="wa-float-trigger" class="wa-float__trigger" aria-expanded="false" aria-controls="wa-float-menu" aria-label="Chat on WhatsApp">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/></svg>
+      <span data-i18n="wa_help">Need help? Chat on WhatsApp</span>
+    </button>
+  </div>
+  <div class="mobile-sticky-bar">
+    <a class="btn btn--primary btn--sm" href="tel:03407083883" data-phone-1 data-i18n="mobile_call">Call Kiln</a>
+    <a class="btn btn--wa btn--sm" href="https://wa.me/923407083883" target="_blank" rel="noopener noreferrer" data-wa-1 data-i18n="mobile_wa">WhatsApp</a>
+  </div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/animations.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/products.js"></script>
+</body>
+</html>

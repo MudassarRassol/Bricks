@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Dashboard — Brick Kiln Management</title>
+  <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-header__left">
+      <img src="/assets/logo.svg" alt="Kiln logo" width="38" height="38" />
+      <div>
+        <strong style="font-size:1.05rem;">Kiln Admin Dashboard</strong>
+        <div id="admin-user-email" style="font-size:0.8rem;color:#D5CEC2;" aria-busy="true"><span class="skeleton skeleton--dark skeleton-line skeleton-line--sm" style="display:inline-block;width:160px;vertical-align:middle;" aria-hidden="true"></span></div>
+      </div>
+    </div>
+    <div class="admin-header__right">
+      <a class="btn btn--outline-light btn--sm" href="/" target="_blank" rel="noopener noreferrer">View Public Site</a>
+      <button type="button" id="admin-logout-btn" class="btn btn--primary btn--sm">Log Out</button>
+    </div>
+  </header>
+
+  <main class="admin-shell">
+    <nav class="admin-tabs" aria-label="Admin sections">
+      <button type="button" class="tab-btn is-active" data-tab="rates">1. Today's Rates</button>
+      <button type="button" class="tab-btn" data-tab="products">2. Products</button>
+      <button type="button" class="tab-btn" data-tab="gallery">3. Gallery &amp; Videos</button>
+      <button type="button" class="tab-btn" data-tab="settings">4. Settings</button>
+      <button type="button" class="tab-btn" data-tab="enquiries">5. Enquiries</button>
+      <button type="button" class="tab-btn" data-tab="account">6. Account</button>
+    </nav>
+
+    <!-- 1. RATES -->
+    <section class="panel is-active" data-panel="rates">
+      <div class="card">
+        <h2>Update Today's Brick Rates</h2>
+        <p style="color:var(--ink-muted);margin-bottom:18px;">Saving immediately updates the public Rates page timestamp (Asia/Karachi) and trolley calculations.</p>
+
+        <form id="rates-form">
+          <div class="grid-3">
+            <div class="field">
+              <label for="rate-awwal-min">Awwal Min (PKR / brick)</label>
+              <input id="rate-awwal-min" type="number" step="0.5" min="1" required />
+            </div>
+            <div class="field">
+              <label for="rate-awwal-max">Awwal Max (PKR / brick)</label>
+              <input id="rate-awwal-max" type="number" step="0.5" min="1" required />
+            </div>
+            <div class="field">
+              <label for="rate-trolley-size">Trolley Size (bricks)</label>
+              <input id="rate-trolley-size" type="number" step="100" min="100" required />
+            </div>
+
+            <div class="field">
+              <label for="rate-doem-min">Doem Min (PKR / brick)</label>
+              <input id="rate-doem-min" type="number" step="0.5" min="1" required />
+            </div>
+            <div class="field">
+              <label for="rate-doem-max">Doem Max (PKR / brick)</label>
+              <input id="rate-doem-max" type="number" step="0.5" min="1" required />
+            </div>
+          </div>
+
+          <div class="live-preview-box tabular" id="rates-live-preview" aria-busy="true">
+            <div class="skeleton skeleton-line skeleton-w-70" aria-hidden="true"></div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <button type="submit" class="btn btn--primary">Save Today's Rates</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. PRODUCTS -->
+    <section class="panel" data-panel="products">
+      <div class="card">
+        <h2 id="product-form-heading">Add New Product</h2>
+        <form id="product-form">
+          <input type="hidden" id="prod-id" value="" />
+          <div class="grid-2">
+            <div class="field">
+              <label for="prod-name">Product Name (English)</label>
+              <input id="prod-name" type="text" required placeholder="e.g. Awwal (First Class) Brick" />
+            </div>
+            <div class="field">
+              <label for="prod-name-ur">Product Name (Urdu)</label>
+              <input id="prod-name-ur" type="text" dir="rtl" placeholder="اردو نام" />
+            </div>
+            <div class="field">
+              <label for="prod-grade">Grade</label>
+              <select id="prod-grade">
+                <option value="awwal">Awwal</option>
+                <option value="doem">Doem</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="prod-size">Size Text</label>
+              <input id="prod-size" type="text" placeholder="9 × 4.5 × 3 in" />
+            </div>
+            <div class="field">
+              <label for="prod-min-price">Custom Min Price (optional, blank uses Grade Rate)</label>
+              <input id="prod-min-price" type="number" step="0.5" min="1" />
+            </div>
+            <div class="field">
+              <label for="prod-max-price">Custom Max Price (optional)</label>
+              <input id="prod-max-price" type="number" step="0.5" min="1" />
+            </div>
+            <div class="field field--full">
+              <label for="prod-desc">Description (English)</label>
+              <textarea id="prod-desc"></textarea>
+            </div>
+            <div class="field field--full">
+              <label for="prod-desc-ur">Description (Urdu)</label>
+              <textarea id="prod-desc-ur" dir="rtl"></textarea>
+            </div>
+            <div class="field">
+              <label for="prod-visible">Visibility</label>
+              <select id="prod-visible">
+                <option value="true">Visible on public site</option>
+                <option value="false">Hidden</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="prod-files">Upload Product Photos (jpg, png, webp)</label>
+              <input id="prod-files" type="file" accept=".jpg,.jpeg,.png,.webp" multiple />
+            </div>
+          </div>
+
+          <div class="thumb-row" id="prod-images-preview"></div>
+
+          <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+            <button type="submit" class="btn btn--primary" id="prod-save-btn">Save Product</button>
+            <button type="button" class="btn btn--outline" id="prod-reset-btn">Clear / New</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Existing Products</h2>
+        <div class="item-list" id="admin-products-list" aria-busy="true">
+          <div class="skeleton-admin-row" aria-hidden="true">
+            <div class="skeleton-admin-row__main">
+              <div class="skeleton skeleton-line skeleton-line--sm skeleton-w-30"></div>
+              <div class="skeleton skeleton-line skeleton-line--lg skeleton-w-50"></div>
+              <div class="skeleton skeleton-line skeleton-w-85"></div>
+              <div class="thumb-row"><div class="skeleton skeleton-thumb"></div><div class="skeleton skeleton-thumb"></div></div>
+            </div>
+            <div class="skeleton-admin-row__actions">
+              <div class="skeleton skeleton-pill"></div>
+              <div class="skeleton skeleton-pill"></div>
+            </div>
+          </div>
+          <div class="skeleton-admin-row" aria-hidden="true">
+            <div class="skeleton-admin-row__main">
+              <div class="skeleton skeleton-line skeleton-line--sm skeleton-w-30"></div>
+              <div class="skeleton skeleton-line skeleton-line--lg skeleton-w-50"></div>
+              <div class="skeleton skeleton-line skeleton-w-70"></div>
+              <div class="thumb-row"><div class="skeleton skeleton-thumb"></div></div>
+            </div>
+            <div class="skeleton-admin-row__actions">
+              <div class="skeleton skeleton-pill"></div>
+              <div class="skeleton skeleton-pill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GALLERY -->
+    <section class="panel" data-panel="gallery">
+      <div class="card">
+        <h2>Upload Photos or Videos</h2>
+        <form id="media-upload-form">
+          <div class="grid-3">
+            <div class="field">
+              <label for="media-category">Category</label>
+              <select id="media-category">
+                <option value="kiln">Kiln Stacks</option>
+                <option value="trucks">Loaded Trucks</option>
+                <option value="loading">Loading</option>
+                <option value="size-check">Size Check (Ruler)</option>
+                <option value="videos">Videos (.mp4)</option>
+                <option value="gallery">General Gallery</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="media-caption">Caption (English)</label>
+              <input id="media-caption" type="text" placeholder="e.g. Machine-made brick stacks" />
+            </div>
+            <div class="field">
+              <label for="media-caption-ur">Caption (Urdu)</label>
+              <input id="media-caption-ur" type="text" dir="rtl" placeholder="اردو تفصیل" />
+            </div>
+            <div class="field field--full">
+              <label for="media-files">Select Files (Images max 10 MB, MP4 videos max 100 MB)</label>
+              <input id="media-files" type="file" accept=".jpg,.jpeg,.png,.webp,.mp4" multiple required />
+            </div>
+          </div>
+
+          <div class="thumb-row" id="media-preupload-preview"></div>
+
+          <div class="progress-wrap" id="media-upload-progress-wrap">
+            <div class="progress-bar" id="media-upload-progress-bar"></div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <button type="submit" class="btn btn--primary" id="media-upload-btn">Upload to Cloudinary</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Manage Gallery Media</h2>
+        <div class="media-admin-grid" id="admin-media-grid" aria-busy="true">
+          <div class="media-admin-card" aria-hidden="true">
+            <div class="skeleton skeleton-admin-media-preview"></div>
+            <div class="media-admin-card__body"><div class="skeleton skeleton-admin-input"></div><div class="skeleton skeleton-admin-input"></div><div class="skeleton skeleton-admin-input"></div></div>
+          </div>
+          <div class="media-admin-card" aria-hidden="true">
+            <div class="skeleton skeleton-admin-media-preview"></div>
+            <div class="media-admin-card__body"><div class="skeleton skeleton-admin-input"></div><div class="skeleton skeleton-admin-input"></div><div class="skeleton skeleton-admin-input"></div></div>
+          </div>
+          <div class="media-admin-card" aria-hidden="true">
+            <div class="skeleton skeleton-admin-media-preview"></div>
+            <div class="media-admin-card__body"><div class="skeleton skeleton-admin-input"></div><div class="skeleton skeleton-admin-input"></div><div class="skeleton skeleton-admin-input"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SETTINGS -->
+    <section class="panel" data-panel="settings">
+      <div class="card">
+        <h2>Business &amp; Website Settings</h2>
+        <form id="settings-form">
+          <div class="grid-2">
+            <div class="field">
+              <label for="set-businessName">Business Name (English)</label>
+              <input id="set-businessName" type="text" required />
+            </div>
+            <div class="field">
+              <label for="set-businessName-ur">Business Name (Urdu)</label>
+              <input id="set-businessName-ur" type="text" dir="rtl" />
+            </div>
+            <div class="field field--full">
+              <label for="set-logoUrl">Logo URL</label>
+              <input id="set-logoUrl" type="text" />
+            </div>
+            <div class="field">
+              <label for="set-tagline">Tagline (English)</label>
+              <input id="set-tagline" type="text" />
+            </div>
+            <div class="field">
+              <label for="set-tagline-ur">Tagline (Urdu)</label>
+              <input id="set-tagline-ur" type="text" dir="rtl" />
+            </div>
+            <div class="field">
+              <label for="set-heroTitle">Hero Title (English)</label>
+              <input id="set-heroTitle" type="text" />
+            </div>
+            <div class="field">
+              <label for="set-heroTitle-ur">Hero Title (Urdu)</label>
+              <input id="set-heroTitle-ur" type="text" dir="rtl" />
+            </div>
+            <div class="field">
+              <label for="set-heroSubtitle">Hero Subtitle (English)</label>
+              <textarea id="set-heroSubtitle"></textarea>
+            </div>
+            <div class="field">
+              <label for="set-heroSubtitle-ur">Hero Subtitle (Urdu)</label>
+              <textarea id="set-heroSubtitle-ur" dir="rtl"></textarea>
+            </div>
+            <div class="field">
+              <label for="set-aboutText">About Story (English)</label>
+              <textarea id="set-aboutText"></textarea>
+            </div>
+            <div class="field">
+              <label for="set-aboutText-ur">About Story (Urdu)</label>
+              <textarea id="set-aboutText-ur" dir="rtl"></textarea>
+            </div>
+            <div class="field">
+              <label for="set-phone1">Phone / WhatsApp 1</label>
+              <input id="set-phone1" type="text" required />
+            </div>
+            <div class="field">
+              <label for="set-phone2">Phone / WhatsApp 2</label>
+              <input id="set-phone2" type="text" required />
+            </div>
+            <div class="field">
+              <label for="set-address">Address</label>
+              <input id="set-address" type="text" required />
+            </div>
+            <div class="field">
+              <label for="set-openingHours">Opening Hours (optional)</label>
+              <input id="set-openingHours" type="text" placeholder="e.g. Mon-Sat 07:00-19:00" />
+            </div>
+            <div class="field">
+              <label for="set-mapLink">Google Maps Link</label>
+              <input id="set-mapLink" type="url" />
+            </div>
+            <div class="field">
+              <label for="set-mapEmbedUrl">Google Maps Embed URL (iframe src)</label>
+              <input id="set-mapEmbedUrl" type="text" placeholder="https://www.google.com/maps/embed?..." />
+            </div>
+            <div class="field">
+              <label for="set-brickLength">Brick Length (inches)</label>
+              <input id="set-brickLength" type="number" step="0.1" required />
+            </div>
+            <div class="field">
+              <label for="set-brickWidth">Brick Width (inches)</label>
+              <input id="set-brickWidth" type="number" step="0.1" required />
+            </div>
+            <div class="field">
+              <label for="set-brickHeight">Brick Height (inches)</label>
+              <input id="set-brickHeight" type="number" step="0.1" required />
+            </div>
+            <div class="field">
+              <label for="set-trolleySize">Trolley Size (bricks)</label>
+              <input id="set-trolleySize" type="number" step="100" required />
+            </div>
+            <div class="field field--full">
+              <label for="set-deliveryNote">Delivery Note (optional, shown on Rates page only if filled)</label>
+              <input id="set-deliveryNote" type="text" />
+            </div>
+            <div class="field field--full">
+              <label class="toggle-row" for="set-animationsEnabled">
+                <input id="set-animationsEnabled" type="checkbox" checked />
+                <span>
+                  <strong>Enable animations</strong>
+                  <small>Show the first-visit brick loading screen, scroll reveals, rate flip, and dumper truck animation on the public site.</small>
+                </span>
+              </label>
+            </div>
+            <div class="field field--full">
+              <div class="city-editor-head">
+                <label>Service Cities (English &amp; Urdu — add, delete, or reorder)</label>
+                <button type="button" id="add-city-btn" class="btn btn--outline btn--sm">+ Add City</button>
+              </div>
+              <div id="settings-cities-list" class="city-editor-list" aria-busy="true"></div>
+            </div>
+            <div class="field">
+              <label for="set-facebook">Facebook URL (optional)</label>
+              <input id="set-facebook" type="url" />
+            </div>
+            <div class="field">
+              <label for="set-instagram">Instagram URL (optional)</label>
+              <input id="set-instagram" type="url" />
+            </div>
+            <div class="field">
+              <label for="set-youtube">YouTube URL (optional)</label>
+              <input id="set-youtube" type="url" />
+            </div>
+          </div>
+
+          <h3 style="margin-top:24px;">Stats Band Items (4 cards)</h3>
+          <div id="settings-stats-inputs" class="grid-2" aria-busy="true">
+            <div class="card" style="margin-bottom:0;padding:14px;" aria-hidden="true">
+              <div class="skeleton skeleton-line skeleton-w-30" style="margin-bottom:12px;"></div>
+              <div class="skeleton skeleton-admin-input" style="margin-bottom:10px;"></div>
+              <div class="skeleton skeleton-admin-input"></div>
+            </div>
+            <div class="card" style="margin-bottom:0;padding:14px;" aria-hidden="true">
+              <div class="skeleton skeleton-line skeleton-w-30" style="margin-bottom:12px;"></div>
+              <div class="skeleton skeleton-admin-input" style="margin-bottom:10px;"></div>
+              <div class="skeleton skeleton-admin-input"></div>
+            </div>
+          </div>
+
+          <div style="margin-top:20px;">
+            <button type="submit" class="btn btn--primary">Save All Settings</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 5. ENQUIRIES -->
+    <section class="panel" data-panel="enquiries">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+          <h2 style="margin:0;">Customer Enquiries</h2>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn--dark btn--sm" data-enq-filter="all">All</button>
+            <button type="button" class="btn btn--outline btn--sm" data-enq-filter="new">New</button>
+            <button type="button" class="btn btn--outline btn--sm" data-enq-filter="done">Done</button>
+          </div>
+        </div>
+        <div class="item-list" id="admin-enquiries-list" aria-busy="true">
+          <div class="skeleton-admin-row" aria-hidden="true">
+            <div class="skeleton-admin-row__main">
+              <div class="skeleton skeleton-line skeleton-line--sm skeleton-w-30"></div>
+              <div class="skeleton skeleton-line skeleton-line--lg skeleton-w-50"></div>
+              <div class="skeleton skeleton-line skeleton-w-70"></div>
+            </div>
+            <div class="skeleton-admin-row__actions">
+              <div class="skeleton skeleton-pill"></div>
+              <div class="skeleton skeleton-pill"></div>
+            </div>
+          </div>
+          <div class="skeleton-admin-row" aria-hidden="true">
+            <div class="skeleton-admin-row__main">
+              <div class="skeleton skeleton-line skeleton-line--sm skeleton-w-30"></div>
+              <div class="skeleton skeleton-line skeleton-line--lg skeleton-w-50"></div>
+              <div class="skeleton skeleton-line skeleton-w-70"></div>
+            </div>
+            <div class="skeleton-admin-row__actions">
+              <div class="skeleton skeleton-pill"></div>
+              <div class="skeleton skeleton-pill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ACCOUNT -->
+    <section class="panel" data-panel="account">
+      <div class="card" style="max-width:520px;">
+        <h2>Change Admin Password</h2>
+        <form id="password-form">
+          <div class="field" style="margin-bottom:12px;">
+            <label for="pw-current">Current Password</label>
+            <input id="pw-current" type="password" required />
+          </div>
+          <div class="field" style="margin-bottom:16px;">
+            <label for="pw-new">New Password (min 8 characters)</label>
+            <input id="pw-new" type="password" minlength="8" required />
+          </div>
+          <button type="submit" class="btn btn--primary">Update Password</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="confirm-dialog" class="confirm-dialog">
+    <h3 id="confirm-title">Confirm Action</h3>
+    <p id="confirm-message" style="color:var(--ink-muted);margin-bottom:20px;">Are you sure?</p>
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <button type="button" id="confirm-cancel" class="btn btn--outline btn--sm">Cancel</button>
+      <button type="button" id="confirm-ok" class="btn btn--danger btn--sm">Delete</button>
+    </div>
+  </dialog>
+
+  <div id="admin-toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

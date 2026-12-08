@@ -1,0 +1,304 @@
+# MASTER PROMPT: Brick Kiln Website (Frontend + Admin + MongoDB + Cloudinary)
+
+You are a senior full-stack developer. Build a complete, production-ready website for a brick kiln (bhatta) that sells red bricks in Lahore, Punjab, Pakistan. Deliver COMPLETE working code for every file. No "add code here" placeholders, no skipped files, no "rest is similar". When a file is long, still write it fully. After writing everything, run through the CHECKLIST at the end and fix anything that fails.
+
+The layout reference is the typical structure of a brick-company site (Home, Products, Today's Brick Rate, Gallery, About, Contact). Write ORIGINAL content. Do not copy any other company's text, logo, or claims. Do not invent facts (years in business, number of projects, certifications). Where a fact is unknown, leave it editable in admin Settings.
+
+---
+
+## 1. TECH STACK (fixed, do not change)
+
+- Frontend: plain HTML5 + CSS3 + vanilla JavaScript. No React, no frameworks, no build step. Mobile-first and fully responsive.
+- Backend: Node.js + Express (CommonJS).
+- Database: MongoDB Atlas via Mongoose.
+- Media storage: Cloudinary (cloudinary v2 SDK, multer memoryStorage, upload_stream).
+- Admin auth: JWT in an httpOnly, sameSite=strict cookie (secure in production). Passwords hashed with bcrypt.
+- Packages: express, mongoose, dotenv, cloudinary, multer, jsonwebtoken, bcryptjs, cookie-parser, helmet, express-rate-limit, compression, cors (only if needed), express-validator or manual validation.
+- package.json scripts: `start` (node server/app.js), `dev` (node --watch server/app.js or nodemon), `seed` (node scripts/seed.js).
+
+---
+
+## 2. BUSINESS DETAILS (use as seed/default data; all editable in admin)
+
+- Business name: stored in Settings, default "MaaShaaAllah Bricks Company" (Urdu: ماشاءاللہ برکس کمپنی). It must appear in the header, footer, title tags and JSON-LD from Settings. Do not hardcode it in HTML.
+- Type: Red brick kiln (bhatta), Lahore, Punjab, Pakistan.
+- Google Maps link: https://maps.app.goo.gl/rKDQ12jRdFebJdJ16
+  - Add a "Get Directions" button using this link.
+  - Contact page: a Google Maps iframe whose src comes from Settings (`mapEmbedUrl`). A short maps.app.goo.gl link cannot be embedded, so if `mapEmbedUrl` is empty show a styled "Open in Google Maps" card instead. Explain in the README how to get the embed URL (Google Maps > Share > Embed a map > copy the src).
+- Two numbers, both used for call AND WhatsApp:
+  1. 0340-7083883 (wa.me/923407083883)
+  2. +92 319 3556293 (wa.me/923193556293)
+- Products and rates (PKR per brick):
+  - Awwal (first class): Rs 16 to 18
+  - Doem (second class): Rs 12 to 14
+- Bricks are MACHINE-MADE, not hand-made. Highlight this as a quality point (uniform size, consistent shape).
+- One trolley (tarala) carries 12,000 bricks. Editable in Settings.
+- Trolley price is always computed: rate x trolley size. Example: Awwal at Rs 17 x 12,000 = Rs 204,000. Show min to max range (Rs 192,000 to 216,000 for Awwal at 16 to 18).
+- Brick size: placeholder 9 x 4.5 x 3 inches, editable in Settings (length, width, height). The ruler photos show the real size, so the owner will confirm the exact numbers later.
+- Service cities (dumper delivery possible; store as editable `serviceCities` in Settings with Urdu names, seeded with exactly this list): Lahore, Faisalabad, Sargodha, Sialkot, Gujrat, Gujranwala, Pindi Bhattian, Kasur, Sheikhupura, Okara, Sahiwal, Muridke, Pattoki (Urdu: لاہور، فیصل آباد، سرگودھا، سیالکوٹ، گجرات، گوجرانوالہ، پنڈی بھٹیاں، قصور، شیخوپورہ، اوکاڑہ، ساہیوال، مریدکے، پتوکی). Show them as chips on Home, Rates, Contact and footer; add a City dropdown to the enquiry form and calculator (saved in Enquiry, included in the WhatsApp message); add `areaServed` to the JSON-LD.
+- Do not invent delivery charges, delivery times or discounts. Add an optional Settings field "delivery note" (empty by default) that shows on the Rates page only if filled.
+
+---
+
+## 3. MEDIA (real files, 37 total: 32 photos + 5 videos)
+
+Local folder `/media` in the project root, already organised:
+
+```
+media/
+  kiln/          (9 photos)  brick stacks at the kiln
+  trucks/        (3 photos)  trucks loaded with bricks
+  loading/       (2 photos)  workers loading bricks
+  size-check/    (18 photos) bricks measured with a steel ruler
+  videos/        (5 mp4)     kiln-work-01, truck-loading-02, kiln-stacks-03, kiln-short-04, kiln-stacks-05
+  video-posters/ (5 jpg)     one poster per video, same base name
+  media-manifest.json        [{ file, type: "image"|"video", category, caption, poster? }]
+```
+
+Use them across the site:
+- Hero: background slider (3 to 4 kiln/truck photos, fade, pause on hover, no layout shift).
+- Home: gallery preview, video section, "Real photos from our kiln".
+- Products: product photos from kiln/.
+- "Size Verified" section (Home or Rates page): ruler photos in a grid with captions (length / width / height) and the size from Settings.
+- Gallery page: all photos and videos with category filters (All, Kiln, Trucks, Loading, Size check, Videos) and a keyboard-accessible lightbox (next/prev/close/Esc).
+- Videos: `preload="none"`, `controls`, `muted`, `playsinline`, poster image, lazy-loaded.
+- All images: `loading="lazy"`, `width`/`height` attributes, Cloudinary `f_auto,q_auto` with responsive widths (`srcset` with w_400, w_800, w_1600).
+- Write one helper `cloudinaryUrl(publicId, {w})` in the frontend JS so URL building is in a single place. Build URLs as `https://res.cloudinary.com/<cloud>/image/upload/f_auto,q_auto,w_800/<public_id>`. Get the cloud name from `/api/settings` (do not hardcode). For videos: `/video/upload/f_auto,q_auto/<public_id>`.
+
+---
+
+## 4. ENVIRONMENT (.env) AND SECURITY
+
+Create `.env.example` (NO real secrets) and `.gitignore` (excluding `.env`, `node_modules`, `.DS_Store`):
+
+```
+PORT=3000
+NODE_ENV=development
+MONGO_URI=mongodb+srv://DB_USERNAME:DB_PASSWORD@YOUR_CLUSTER.mongodb.net/bricks?retryWrites=true&w=majority&appName=Cluster0
+CLOUDINARY_CLOUD_NAME=YOUR_CLOUD_NAME
+CLOUDINARY_API_KEY=YOUR_API_KEY
+CLOUDINARY_API_SECRET=YOUR_API_SECRET
+JWT_SECRET=CHANGE_ME_LONG_RANDOM_STRING
+ADMIN_EMAIL=CHANGE_ME
+ADMIN_PASSWORD=CHANGE_ME
+```
+
+Rules:
+- Never hardcode secrets. Read from process.env via dotenv. If a required variable is missing, stop with a clear message naming the variable.
+- URL-encode special characters in the Mongo password (@ # / : ?). Mention it in the README.
+- Passwords hashed with bcrypt (cost 12). Login rate-limited (e.g. 10 attempts per 15 minutes per IP). Generic login error message.
+- Sanitise and validate all inputs (lengths, phone format, numbers must be numbers, price min <= max). Escape any user text rendered in HTML (enquiries in admin) to prevent XSS. Use `textContent` instead of `innerHTML` for user data.
+- Never expose stack traces or secrets in API responses. Central error handler returns `{ error: "message" }`.
+- All admin routes protected by JWT middleware. Admin pages redirect to login when not authenticated.
+
+### Helmet / Content Security Policy (IMPORTANT: images must not be blocked)
+Do NOT use the default `helmet()` CSP, because it blocks Cloudinary images and Google Maps. Use:
+
+```js
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      imgSrc: ["'self'", "data:", "https://res.cloudinary.com"],
+      mediaSrc: ["'self'", "https://res.cloudinary.com"],
+      scriptSrc: ["'self'"],
+      styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+      fontSrc: ["'self'", "https://fonts.gstatic.com"],
+      frameSrc: ["https://www.google.com", "https://maps.google.com"],
+      connectSrc: ["'self'"]
+    }
+  },
+  crossOriginEmbedderPolicy: false
+}));
+```
+Because scriptSrc is 'self', put ALL JavaScript in external .js files (no inline `<script>` and no inline `onclick` attributes; use addEventListener). Add the JSON-LD as `<script type="application/ld+json">` injected from an external script, or serve it so it is not blocked.
+
+---
+
+## 5. STATIC FILES, PATHS AND RUNNING (avoid the "CSS not loading" problem)
+
+- Express serves `/public` with `express.static(path.join(__dirname, '../public'))`.
+- All asset links in HTML must be root-relative and exact-case: `/css/style.css`, `/js/main.js`, `/assets/logo.svg`. File names are lowercase.
+- The site must be opened at `http://localhost:3000` (NOT by double-clicking the HTML file, because file:// breaks `/css/...` and `/api/...`). Say this clearly in the README and print the URL in the terminal on start.
+- Pretty URLs: `/`, `/products`, `/rates`, `/gallery`, `/about`, `/contact`, `/admin` map to the HTML pages (also keep the .html versions working).
+- Port in use: if listen fails with EADDRINUSE, print a friendly message with the fix (`lsof -i :PORT`, `kill PID`, or set another PORT in .env).
+- The logo: there is no logo file yet. Create a simple SVG brick-wall logo at `/assets/logo.svg` and also render the business name as text, so the header never shows a broken image. Allow replacing the logo URL in Settings.
+- Use `compression`, and cache headers for static assets (long cache for /css, /js, /assets with a version query).
+
+---
+
+## 6. MONGODB (Mongoose)
+
+- Connect with MONGO_URI. Log "MongoDB connected". On failure print hints: (a) check the password and URL-encode special characters, (b) Atlas > Network Access: allow my IP, or 0.0.0.0/0 for the hosting server, (c) check that the database user exists.
+- Models:
+  - **Admin**: email (unique), passwordHash, createdAt.
+  - **Settings** (singleton): businessName, tagline, heroTitle, heroSubtitle, phone1, phone2, whatsapp1, whatsapp2, address, mapLink, mapEmbedUrl, brickLength, brickWidth, brickHeight (inches), trolleySize (default 12000), deliveryNote, logoUrl, social links (facebook, instagram, youtube, optional), statsItems (array of {number, label, labelUr}, max 4, editable in admin; default: "12,000" / "Bricks per trolley", "Machine-made" / "Uniform size", "2" / "Grades: Awwal and Doem", "Call and WhatsApp" / "Quick order support"; NEVER use invented numbers such as years in business or projects completed), Urdu versions of heroTitle, heroSubtitle, tagline, aboutText (`*_ur` fields).
+  - **Rate**: grade ("awwal" | "doem", unique), label, minPrice, maxPrice, updatedAt.
+  - **Product**: name, nameUr, grade, description, descriptionUr, sizeText, minPrice, maxPrice (optional, otherwise use Rate by grade), images [{url, publicId}], visible, order.
+  - **MediaItem**: url, publicId (unique), resourceType ("image"|"video"), category, caption, captionUr, width, height, duration, poster, order, createdAt.
+  - **Enquiry**: name, phone, quantity, grade, message, status ("new"|"done"), createdAt.
+- Indexes: Rate.grade unique, MediaItem.publicId unique, MediaItem.category, Enquiry.createdAt.
+- Rate `updatedAt` must update automatically when admin saves rates. The public site shows "Last updated: date and time" in Pakistan time (Asia/Karachi).
+
+---
+
+## 7. CLOUDINARY
+
+- cloudinary v2, configured from env with `secure: true`.
+- My account uses DYNAMIC FOLDERS. Set folders with the `asset_folder` option (bricks/kiln, bricks/trucks, bricks/loading, bricks/size-check, bricks/videos, bricks/products, bricks/gallery) and give each file a unique `public_id`. Do not put folder paths inside public_id.
+- Upload endpoint: multer memoryStorage + upload_stream. Allow only jpg, jpeg, png, webp, mp4. Limits: images 10 MB, videos 100 MB. Pick `resource_type` ("image" or "video") correctly. Support multiple files per request.
+- Save secure_url, public_id, resource_type, width, height, and duration for videos.
+- Deleting an item in admin must delete it from Cloudinary (with the correct resource_type) and then from MongoDB.
+- The Cloudinary API key must have the **Master Admin** role (Cloudinary dashboard > Settings > API Keys > key menu > Assign Roles). Without it, uploads fail with 403 "missing permissions (actions=create)". Put this in the README troubleshooting.
+
+---
+
+## 8. SEED SCRIPT (scripts/seed.js), must be IDEMPOTENT
+
+- Running it twice must not create duplicates.
+- Read `/media/media-manifest.json` and upload every file with a deterministic `public_id` built from the file name (e.g. `kiln-01`), `overwrite: false`, `asset_folder` by category. Skip a file if a MediaItem with that public_id exists or if Cloudinary reports it already exists (then just create the MediaItem record). For videos also upload the poster (or build the poster from the so_0 frame) and store it.
+- Create the admin from ADMIN_EMAIL / ADMIN_PASSWORD only if no admin exists (never overwrite).
+- Create default Settings only if missing (with the business details above).
+- Upsert default Rates: Awwal 16 to 18, Doem 12 to 14.
+- Create 2 sample Products (Awwal, Doem) only if none exist, with images taken from the uploaded kiln photos.
+- Print a clear summary: uploaded / skipped / failed, and print the error message for each failure.
+
+---
+
+## 9. API
+
+Public:
+- GET `/api/settings` (public fields only, plus cloudName)
+- GET `/api/rates` (with computed trolley min/max and `updatedAt`)
+- GET `/api/products` (visible only, sorted by order)
+- GET `/api/media?category=` (sorted by order)
+- POST `/api/enquiries` (validated, rate-limited, honeypot field against spam)
+- GET `/api/health` returns `{ mongo: "ok"|"error", cloudinary: "ok"|"error" }` using mongoose state and `cloudinary.api.ping()`. No secrets, no stack traces.
+
+Admin (JWT protected): POST `/api/admin/login`, POST `/api/admin/logout`, GET `/api/admin/me`; PUT rates; CRUD products; upload + update (caption, category, order) + delete media; PUT settings; list/update status/delete enquiries; POST `/api/admin/upload` for product images.
+
+---
+
+## 10. PUBLIC PAGES
+
+Shared on every page: EVERY phone number is shown as a phone icon + number (tel: link) plus a green WhatsApp icon button (wa.me link with a pre-filled message), built from one reusable helper and an inline SVG sprite. Header with logo + business name (from Settings), nav (Home, Products, Today's Rate, Gallery, About, Contact), phone buttons, language toggle (English / اردو), mobile hamburger menu, footer with both numbers, address, map link, and quick links. Add a **sticky floating WhatsApp button** that opens a small menu with both numbers, and a sticky bottom "Call / WhatsApp" bar on mobile.
+
+1. **Home** (follow the section order and look described in section 11, "Layout blueprint"): hero, stats band, two-grade split panels, product grid, why-choose-us, size verified, how-to-order steps, gallery strip, video, dark about strip, enquiry card, location, footer.
+2. **Products**: card per product (image, name, grade, size, price per brick, price per trolley, "Order on WhatsApp" with a pre-filled message such as "Assalam o Alaikum, I want Awwal bricks. Quantity: ___").
+3. **Today's Brick Rate**: table (grade, per brick, per trolley), "Last updated: ...", and a **Brick Calculator**: input bricks or trolleys, choose grade, show estimated min to max total, number of trolleys (round up with the note), and a "Send this quote on WhatsApp" button with the numbers pre-filled. Show the delivery note if set. Add a note that rates change and final price is confirmed on WhatsApp/call.
+4. **Gallery**: filters, lazy grid, lightbox, videos.
+5. **About**: short kiln story, machine-made process (clay, machine moulding, drying, firing, grading), quality points. No invented numbers.
+6. **Contact**: both call/WhatsApp buttons, address, map (embed or fallback card), enquiry form (name, phone, quantity, grade, message) saved to MongoDB and also offering "Send on WhatsApp" with details pre-filled. Success and error messages.
+
+Global SEO and quality: unique title and meta description per page, Open Graph tags, canonical, `sitemap.xml`, `robots.txt`, LocalBusiness JSON-LD (name, phones, address, geo optional, openingHours only if provided in Settings), semantic HTML, alt text on every image, skip-to-content link, visible focus styles, AA colour contrast, no layout shift, Lighthouse target 90+ on mobile.
+
+### Language (English + Urdu)
+- Toggle stored in localStorage and applied before first paint via an external `/js/lang-init.js`; switching to Urdu sets `dir="rtl"` and `lang="ur"`. Use "Noto Naskh Arabic" for all Urdu UI text (nav, buttons, labels, tables, prices) and "Noto Nastaliq Urdu" ONLY for large headings at about 0.85 size with line-height 1.9 to 2.2 (Nastaliq renders large and tall, so never use it for UI). Scope with `html[lang="ur"]` and a single `--fs-scale` variable. Use CSS logical properties, mirror arrows, keep phone numbers and prices LTR (`<bdi>`), never fixed heights on buttons/nav/cards. Layout must not break in Urdu at any width.
+- Use a `data-i18n` dictionary file (`/js/i18n.js`) for all static UI text, and `*_ur` fields from the database for dynamic content. Fall back to English when an Urdu value is missing.
+- Numbers (prices) stay in Latin digits.
+
+---
+
+## 11. DESIGN SYSTEM AND LAYOUT BLUEPRINT
+
+I am attaching two screenshots of sample brick-company websites as THEME REFERENCES (Reference A: a cream + brick-red + charcoal site with a split red/black panel layout; Reference B: a clean white site with a 4-column product grid and a photo collage). Recreate their STYLE AND LAYOUT quality. Do NOT copy their text, logos, photos, team members, brand names or claims. Use my own kiln photos and original wording.
+
+### 11.1 Design tokens (CSS variables on :root)
+- `--brick: #A83A38` (primary brick red), `--brick-dark: #8C2F2D`, `--cream: #F8F5EC` (page background), `--sand: #EFE6D2` (form/card panels), `--charcoal: #1F1C17` (dark bands), `--ink: #2B2722` (text), `--gold: #C9962B` (single accent: active nav item, small highlights), `--line: #E5DCC8` (borders), `--wa: #25D366` (WhatsApp only).
+- No blue buttons. Primary button = solid brick red with white text; secondary = outlined; dark = charcoal; WhatsApp = green.
+- Fonts (Google Fonts, display=swap, with system fallbacks): headings "Poppins" 700/800, body "Inter" 400/500, Urdu "Noto Nastaliq Urdu".
+- Radius: cards 14px, inputs 10px, buttons pill (999px). Soft shadow: `0 8px 24px rgba(31,28,23,.08)`. Max content width 1200px, section padding 72px desktop / 44px mobile, 8px spacing scale.
+- Small uppercase "eyebrow" label above main headings (letter-spaced, brick red or gold), then a big bold heading, then a short muted paragraph.
+- Dark theme bands (charcoal) alternate with cream and sand bands so the page has strong rhythm.
+
+### 11.2 Layout blueprint (Home page, top to bottom)
+1. **Top bar (optional, thin charcoal)**: both phone/WhatsApp numbers + "Open in Google Maps".
+2. **Header**: white, sticky. Logo + business name on the left. Navigation sits inside a rounded brick-red bar on the right (white text, active item highlighted with gold or charcoal pill). Language toggle (EN / اردو) at the end. Mobile: hamburger opening a full-width drawer with big tap targets.
+3. **Hero** (cream background, two columns): left = eyebrow ("Lahore, Punjab"), large bold headline, one short paragraph, two buttons (solid red "Get Today's Rate", outlined "WhatsApp Now"); right = rounded-corner kiln photo with soft shadow, rotating through 3 to 4 kiln/truck photos with fade. Mobile: stacked, image first or second, never cropped awkwardly.
+4. **Brick-pattern divider strip** under the hero: pure CSS (repeating-linear-gradient) in brick red with cream mortar lines, about 40px tall.
+5. **Stats band** (full-width charcoal): 4 big brick-red numbers with small white labels, taken from Settings `statsItems`. Use only true facts (see section 6).
+6. **Two-grade split panels** (like a left-red / right-black split card): left panel brick red = "Awwal Bricks", right panel charcoal = "Doem Bricks". Each panel: eyebrow, title, one short paragraph, the live price per brick and per trolley (from the API), then 3 to 4 link rows with a right arrow and a thin divider line (Today's Rate, Brick Calculator, See Photos, Order on WhatsApp). Stack on mobile.
+7. **Product category grid** (clean style like a white 4-column grid): cards with a square image, bold title, 2 to 3 lines of text, and a centered pill "Order Now" button under the grid. Show visible products from the API (starting with Awwal and Doem; the grid supports 4 or more as the owner adds products in admin). Responsive: 4 columns desktop, 2 tablet, 1 mobile.
+8. **Why choose us**: left = eyebrow + big heading + paragraph; right = three rows, each with a large brick-red letter or icon, a bold title, one short line, and a thin divider (Machine-made, Uniform size, Full 12,000-brick trolley, Direct from the kiln; show 3 or 4 rows). Optionally a photo mosaic (collage of 5 to 6 kiln photos in a grid with different tile sizes) next to the text.
+9. **Size Verified**: grid of the ruler photos with captions and the brick size from Settings (length x width x height).
+10. **How to order** (numbered steps in a horizontal row, small brick-red numbered circles, 5 steps): 1 Check today's rate, 2 Call or WhatsApp with your quantity, 3 Confirm grade and price, 4 Trolley loading, 5 Dispatch or pickup as agreed. Do not promise delivery, timing or areas; keep wording neutral.
+11. **Gallery strip**: three image cards (photo, small category label, title) with an outlined "View all photos" button; then a video block (2 to 3 videos with posters).
+12. **Dark about strip** (charcoal background, brick-red headings, two text columns, light text): short kiln story and the machine-made process. No invented years or numbers.
+13. **Enquiry card** (large rounded split card): left half brick red with heading, one sentence, and two buttons (Call, WhatsApp); right half sand-colored with the form (rounded inputs with small labels, a dark full-width submit button).
+14. **Location band**: map or "Open in Google Maps" card plus Get Directions button and address.
+15. **Footer** (light warm-gray background): logo + one-line description, "Quick Links" column with small brick-icon bullets, "Contact" column with icons (phone, WhatsApp, address), round social icons (only if links are set), and a bottom copyright strip. Floating green WhatsApp button at bottom-right with a small label "Need help? Chat with us" that expands to the two numbers.
+
+### 11.3 Inner pages
+- Every inner page opens with a compact hero band (charcoal or brick red) with the page title, a short line and a breadcrumb.
+- Products page: same card grid as 11.2 item 7, with filters if there are more than 4 products.
+- Rates page: table on a white card with brick-red header row, "Last updated" chip in gold, calculator in a sand-colored card beside or below the table.
+- Gallery page: sticky category pills, masonry-style grid, lightbox.
+- Contact page: reuse the split enquiry card and the location band.
+- About page: alternate image-left/text-right sections, then the dark strip.
+
+### 11.4 Motion and polish
+- Subtle fade-up on scroll (IntersectionObserver, 400ms), card hover lift (translateY -4px), button hover darken, link arrow nudge. Respect `prefers-reduced-motion`.
+- Skeleton loaders for rates and media, friendly empty and error states.
+- Fast on a low-end Android over mobile data: small CSS and JS, lazy images, no heavy libraries, no layout shift (always set width/height or aspect-ratio).
+- It must look like a real, established kiln business, not a generic template: consistent spacing, strong typographic hierarchy, real photos in every section.
+
+---
+
+## 12. ADMIN PANEL (/admin)
+
+Login page, then a mobile-friendly dashboard with big buttons for a NON-TECHNICAL owner. Everything works with success/error toasts, confirm dialogs before delete, and image/video preview before upload.
+
+1. **Rates**: edit min and max price per brick for Awwal and Doem and the trolley size, see the auto-calculated trolley price live, Save updates "Last updated" on the public site instantly.
+2. **Products**: add/edit/delete, name, grade, description, size, optional price, image upload (multiple), show/hide, order (up/down buttons).
+3. **Gallery**: upload multiple photos/videos (with progress), choose category, add captions (English and Urdu), reorder, delete.
+4. **Settings**: business name, tagline, hero texts (English and Urdu), both phone/WhatsApp numbers, address, map link and map embed URL, brick length/width/height, trolley size, delivery note, logo URL, social links, the 4 stats-band items (number + label, English and Urdu).
+5. **Enquiries**: table/cards with date, name, phone (tap to call / WhatsApp), quantity, grade, message, mark done, delete, filter new/done.
+6. **Account**: change admin password.
+- Admin pages must set `noindex` and not appear in the sitemap.
+
+---
+
+## 13. PROJECT STRUCTURE
+
+```
+/server        app.js, config/ (db.js, cloudinary.js, env.js), models/, routes/, middleware/ (auth.js, upload.js, error.js)
+/public        index.html, products.html, rates.html, gallery.html, about.html, contact.html,
+               css/ (style.css), js/ (main.js, api.js, i18n.js, rates.js, gallery.js, contact.js, ...), assets/, sitemap.xml, robots.txt
+/public/admin  login.html, dashboard.html, admin.css, admin.js
+/scripts       seed.js
+/media         (my photos and videos, with media-manifest.json)
+.env.example  .gitignore  package.json  README.md
+```
+
+---
+
+## 14. README (simple English, step by step)
+
+1. Install Node 22+, run `npm install`.
+2. Copy `.env.example` to `.env` and fill the values.
+3. MongoDB Atlas setup: create cluster, database user, Network Access (add my IP).
+4. Cloudinary setup: copy cloud name, API key and secret; give the key the **Master Admin** role.
+5. `npm run seed`, then `npm run dev`, then open `http://localhost:3000` and `/api/health`.
+6. Admin login and how to change rates, add products and photos.
+7. Deploy on Render or Railway: add the same variables in the dashboard (never upload `.env`), set the start command, allow the server in Atlas Network Access, then connect a custom domain (DNS steps).
+8. **Troubleshooting**: Mongo "bad auth"; Mongo "IP not whitelisted"; Cloudinary "Invalid Signature / Invalid api_key"; Cloudinary 403 "missing permissions" (assign Master Admin role); file too large; port 3000 already in use (EADDRINUSE); CSS or images not loading (open via localhost, not file://; check CSP `imgSrc`); how to rotate leaked keys.
+
+---
+
+## 15. FINAL CHECKLIST (verify before finishing)
+
+- [ ] `npm install`, `npm run seed`, `npm run dev` work with no errors.
+- [ ] CSS, JS, logo and Cloudinary images/videos all load at `http://localhost:3000` (no CSP errors in the console).
+- [ ] Home, Products, Rates, Gallery, About, Contact all render with real data from the API.
+- [ ] Rates match: Awwal 16 to 18, Doem 12 to 14, trolley 12,000, totals computed correctly.
+- [ ] Calculator works for bricks and trolleys and for both grades.
+- [ ] WhatsApp and call links use both numbers with correct international format.
+- [ ] Gallery filters and lightbox work; videos lazy-load with posters.
+- [ ] Urdu toggle switches to RTL and back without breaking layout.
+- [ ] Admin: login, change rates (public page updates), add/edit/delete product with image, upload/delete gallery media (also removed from Cloudinary), edit settings, manage enquiries.
+- [ ] Enquiry form saves to MongoDB and appears in admin.
+- [ ] The look matches section 11 (cream/brick-red/charcoal rhythm, split grade panels, stats band, product grid, enquiry split card, brick-pattern divider) and no text, logo or photo from the two reference sites is reused.
+- [ ] No secrets in code or in README; `.env` is gitignored.
+- [ ] Seed is idempotent (run twice, no duplicates).
+- [ ] Mobile layout checked at 360px width.
+- [ ] End with a short list of what I still need to provide: logo, exact brick size (length x width x height), final Google Maps embed URL, Urdu text review, opening hours (if any).

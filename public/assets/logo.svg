@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Red Brick Kiln Logo">
+  <rect width="64" height="64" rx="14" fill="#1F1C17"/>
+  <!-- Top row of bricks -->
+  <rect x="10" y="15" width="20" height="9" rx="2" fill="#A83A38"/>
+  <rect x="34" y="15" width="20" height="9" rx="2" fill="#C9962B"/>
+  <!-- Middle staggered row -->
+  <rect x="10" y="27" width="11" height="9" rx="2" fill="#8C2F2D"/>
+  <rect x="24" y="27" width="19" height="9" rx="2" fill="#A83A38"/>
+  <rect x="46" y="27" width="8" height="9" rx="2" fill="#8C2F2D"/>
+  <!-- Bottom row -->
+  <rect x="10" y="39" width="20" height="9" rx="2" fill="#A83A38"/>
+  <rect x="34" y="39" width="20" height="9" rx="2" fill="#A83A38"/>
+</svg>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Login — Brick Kiln Management</title>
+  <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+  <main class="login-wrap">
+    <section class="login-card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+        <img src="/assets/logo.svg" alt="Kiln logo" width="44" height="44" />
+        <div>
+          <h1 style="font-size:1.35rem;margin:0;">Kiln Admin Login</h1>
+          <p style="margin:0;color:var(--ink-muted);font-size:0.88rem;">Manage daily rates, products, photos &amp; enquiries</p>
+        </div>
+      </div>
+
+      <form id="admin-login-form" novalidate>
+        <div class="field" style="margin-bottom:14px;">
+          <label for="login-email">Admin Email</label>
+          <input id="login-email" name="email" type="email" required autocomplete="email" placeholder="admin@example.com" />
+        </div>
+        <div class="field" style="margin-bottom:18px;">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" required autocomplete="current-password" />
+        </div>
+        <button type="submit" id="login-submit" class="btn btn--primary" style="width:100%;">Sign In</button>
+        <p id="login-error" style="display:none;margin-top:12px;color:#991B1B;font-weight:700;font-size:0.9rem;" role="alert"></p>
+      </form>
+
+      <div style="margin-top:18px;text-align:center;">
+        <a href="/" style="color:var(--brick);font-weight:700;font-size:0.9rem;text-decoration:none;">← Back to Public Website</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>
